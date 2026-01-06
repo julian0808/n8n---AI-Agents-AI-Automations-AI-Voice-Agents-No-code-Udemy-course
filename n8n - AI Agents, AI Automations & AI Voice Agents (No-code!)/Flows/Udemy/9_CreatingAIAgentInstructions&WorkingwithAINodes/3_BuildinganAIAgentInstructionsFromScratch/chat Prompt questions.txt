@@ -1,0 +1,10 @@
+chat Prompt questions:
+
+- Please send an email to julianm08@gmail.com tell a funny joke
+- Please schedule for me an event at 8pm. It should last 1 hour
+- give me my gmail labels
+- give me 2 last emails from my gmail
+- please add the proper label, so choose the most accurate one, to my last email received in my inbox
+- send an emal to julianm08@gmail.com with a joke
+- give a proper label to the last email from my inbox
+- take the last email from my inbox and save the information inside google sheets

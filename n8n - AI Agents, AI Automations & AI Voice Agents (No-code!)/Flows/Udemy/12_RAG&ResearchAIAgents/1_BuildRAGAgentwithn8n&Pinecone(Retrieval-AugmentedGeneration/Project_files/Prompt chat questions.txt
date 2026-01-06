@@ -1,0 +1,5 @@
+Prompt chat questions:
+- Hi my name is Julian, I like dogs
+- Whats my name. whats animals I like? 
+- Whats Image Background ?
+- Schedule for a metting with Julian, his email is julianm08@gmail.com. At 5pm on December 31 2025, for 1 hour. Send the email confirmation

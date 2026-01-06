@@ -1,0 +1,3 @@
+- Hello! Please get for me the news about latest events for OpenAI.
+Use AI to format the information in nice way, then create a blank document, after update it with information from AI. And at the end 
+send the email with information to me: julianm08@gmail.com

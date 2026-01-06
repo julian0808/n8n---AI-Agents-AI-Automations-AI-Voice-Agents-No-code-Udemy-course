@@ -1,0 +1,273 @@
+{
+  "name": "1_Build Your First n8n Workflow Step-by-Step",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Contact Form",
+        "formDescription": "Contact us when you have any problem to solve",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name ",
+              "placeholder": "Enter your name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Last Name",
+              "placeholder": "Enter your last name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "placeholder": "Enter your email ",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Description",
+              "placeholder": "Provide information about the problem ",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Course Type ",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "N8n Course"
+                  },
+                  {
+                    "option": "Zapier Course"
+                  },
+                  {
+                    "option": "Midjourney Course"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d5e8cd42-7152-4d47-aee9-2a90ef7041c5",
+      "name": "On form submission",
+      "webhookId": "01965055-630c-42d3-afd4-413809d0dc92"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "12xpWLEs_Oa6mi76Bu1aYloq0wTCrJiJjIc1TfGuQXAc",
+          "mode": "list",
+          "cachedResultName": "N8n_1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12xpWLEs_Oa6mi76Bu1aYloq0wTCrJiJjIc1TfGuQXAc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12xpWLEs_Oa6mi76Bu1aYloq0wTCrJiJjIc1TfGuQXAc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "=this is the name of the client {{ $json['Name '] }}",
+            "Last Name": "={{ $json['Last Name'] }}",
+            "Email ": "={{ $json.Email }}",
+            "Description": "={{ $json.Description }}",
+            "Course Type": "={{ $json['Course Type '] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email ",
+              "displayName": "Email ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Course Type",
+              "displayName": "Course Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Additional Info",
+              "displayName": "Additional Info",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "f81940c0-fef8-447b-9571-69aec90fdf40",
+      "name": "Append row in sheet",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "retryOnFail": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "omoFqHTEhk4i71bI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json.Email }}",
+        "subject": "Thank you for your submission",
+        "message": "=Hey  {{ $('On form submission').item.json['Name '] }}\nThank you for your sbusmission, we want to confirm that we receied a message and we will be contacting you soon.\n\nBest Regards,\nSupport Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "b682af36-9952-48c4-8fe1-d4cbe9e2f3f8",
+      "name": "Send a message",
+      "webhookId": "fe228f77-73b1-4989-9f86-d98863c57c63",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "retryOnFail": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9Opor4mwv7LYPkKg",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C094JG1V334",
+          "mode": "list",
+          "cachedResultName": "ai_test"
+        },
+        "text": "=The new client submitted the form: \nName:{{ $('On form submission').item.json['Name '] }}\nEmail:{{ $('On form submission').item.json.Email }}\nDescription:{{ $('On form submission').item.json.Description }}\n",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        608,
+        0
+      ],
+      "id": "78984876-0bc0-48a1-a33e-2bc4f0596072",
+      "name": "Send a message1",
+      "webhookId": "c53b875c-3181-4111-8b11-68b219197b68",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "wMoqixgW7DhrndR4",
+          "name": "Slack account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8e606b40-3f02-4802-8055-fa868d29913c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "601f331f096ddbc72cb0830bfe9f77783a14c4627e32a5903c7072f1e52c17d5"
+  },
+  "id": "ocr2P7ADBgig19GO",
+  "tags": []
+}

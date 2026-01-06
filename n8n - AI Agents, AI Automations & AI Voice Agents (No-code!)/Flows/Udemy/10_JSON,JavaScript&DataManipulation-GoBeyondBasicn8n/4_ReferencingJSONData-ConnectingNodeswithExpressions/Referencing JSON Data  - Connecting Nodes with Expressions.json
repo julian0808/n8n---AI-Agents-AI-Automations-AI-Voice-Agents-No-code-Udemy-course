@@ -1,0 +1,203 @@
+{
+  "name": "Referencing JSON Data  - Connecting Nodes with Expressions",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "737d38b3-82fe-4196-9c6f-100cce8d8719",
+      "name": "When clicking \"Test Workflow\"",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "firstName",
+              "value": "Sarah",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "lastName",
+              "value": "Johnson",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "department",
+              "value": "Marketing",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "employeeId",
+              "value": "EMP001",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e35b336e-8be5-4ebf-af2d-1a678ea1d0b3",
+      "name": "Employee Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "company",
+              "value": "TechCorp",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "location",
+              "value": "San Francisco",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "industry",
+              "value": "Software Development",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "founded",
+              "value": "2020",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "419e59f3-83a6-4139-b7cf-b115c7124590",
+      "name": "Company Info",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        432,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "previousNodeExample",
+              "value": "={{ $('Employee Data').item.json.firstName }}\n\n",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "earlierNodeExample",
+              "value": "={{ $('Employee Data') }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "combinedMessage",
+              "value": "={{ $('Employee Data').item.json.firstName }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "employeeEmail",
+              "value": "={{ $('Employee Data').item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "companyLocation",
+              "value": "={{ $json.location }}",
+              "type": "string"
+            },
+            {
+              "id": "d231d69c-c2cc-4e58-a10f-eb398368b5fd",
+              "name": "fullMessage",
+              "value": "={{ $('Employee Data').item.json.firstName }} works at {{ $json.company }} works in {{ $('Employee Data').item.json.department }}",
+              "type": "string"
+            },
+            {
+              "id": "2a5106ea-e084-4e6c-8458-79d6bf806a82",
+              "name": "welcomeMessage",
+              "value": "=Welcome {{ $('Employee Data').item.json.firstName }} from {{ $('Employee Data').item.json.department }} based in {{ $json.location }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bd9f093f-2f1e-41c2-bd76-2b72cc47f66b",
+      "name": "Reference Examples",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking \"Test Workflow\"": {
+      "main": [
+        [
+          {
+            "node": "Employee Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Employee Data": {
+      "main": [
+        [
+          {
+            "node": "Company Info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Info": {
+      "main": [
+        [
+          {
+            "node": "Reference Examples",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "3dd5aedc-38c2-48ba-87fe-34ed5e245e5e",
+  "meta": {
+    "instanceId": "601f331f096ddbc72cb0830bfe9f77783a14c4627e32a5903c7072f1e52c17d5"
+  },
+  "id": "QcwMX0edNXiFFjBn",
+  "tags": []
+}

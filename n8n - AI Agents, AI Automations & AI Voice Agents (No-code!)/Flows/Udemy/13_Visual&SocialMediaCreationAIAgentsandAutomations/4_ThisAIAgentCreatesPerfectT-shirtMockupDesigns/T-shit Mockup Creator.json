@@ -1,0 +1,390 @@
+{
+  "name": "T-shit Mockup Creator",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Provide an image URL",
+        "height": 256,
+        "width": 480,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        -64
+      ],
+      "id": "07c0834b-0a11-4c76-90b8-48eb6206ff71",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Check if the message is a URL",
+        "height": 256,
+        "width": 272,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        320,
+        -64
+      ],
+      "id": "68ea3b96-5ab7-440b-a899-f59e862f79e4",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Analyze image and generate a new prompt",
+        "height": 672,
+        "width": 560,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        608,
+        -224
+      ],
+      "id": "ee812c8a-da5e-420a-84e6-994965044f4f",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Create a new T-shirt design",
+        "height": 256,
+        "width": 400,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        -32
+      ],
+      "id": "080b253b-5771-4622-b5d0-03fd4ea30e96",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Save your design",
+        "height": 256,
+        "width": 368
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        -32
+      ],
+      "id": "2c3caf2f-b0e5-40d2-ab79-ee17f0ad5697",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        48
+      ],
+      "id": "00b28fe3-4446-4c12-a60e-c46ed179fc7e",
+      "name": "When chat message received",
+      "webhookId": "24c02697-1e28-4c08-89b4-c25fef1d120a"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "819be17e-e59d-4796-8158-37e5a1611ba7",
+              "leftValue": "={{ $json.chatInput }}",
+              "rightValue": "https://",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        48
+      ],
+      "id": "254055d8-84f1-4397-8936-acaa91381700",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "imageUrls": "={{ $json.chatInput }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        736,
+        32
+      ],
+      "id": "1f221d33-10a1-4f28-826f-165eb38f5dd8",
+      "name": "Analyze image",
+      "credentials": {
+        "openAiApi": {
+          "id": "rDqbAjr5wdq5Of94",
+          "name": "ChatGTP OPEN AI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json['0'].content[0] }}",
+        "options": {
+          "systemMessage": "=You are a creative prompt generation assistant specialized in T-shirt artwork refinement.\n\nYour job is to analyze an existing T-shirt design user message above and create a new,\nupgraded version that preserves the original layout, overall structure, and message placement,\nbut enhances its visual style, mood, and artistic quality.\n\n\n- Keep all key design elements and text in their original positions — do not remove or move important words or graphics.\n- Improve the typography by suggesting more expressive font styling (e.g., handwritten, retro,\nbold serif, clean sans-serif, brush script),\nand enhance the lettering arrangement to feel more dynamic, elegant, or visually balanced.\n- Enhance illustrative elements, texture, and background details to feel more artistic,\nemotional, or premium — without overwhelming the message.\n- Use descriptive, natural language to generate a final prompt that can be used with Midjourney,\nDALL·E, or other image-generation AIs.\n- The new version should feel like a refined and artistic redesign, not a complete concept change.\n- Solid black background\n\n\n** Rule **\n- Output the final design prompt as a single plain-text sentence, without markdown, formatting, or line breaks.\nMake sure the prompt is concise but expressive,\nsuitable for use inside a JSON payload or passed into an image generation API.\nAll key elements must remain: characters, objects, text styling,\nand background mood — but the format should be clean, compact, and system-friendly.\n- Format the output as a single line of plain text,\nusing escaped double quotes (\\\") where needed, suitable for inclusion in a JSON string without formatting issues."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        896,
+        32
+      ],
+      "id": "ccb09be7-fa1e-4dea-8d4b-558ab32ea9f3",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        912,
+        288
+      ],
+      "id": "76d11c70-4690-4892-9843-8c45b090fe14",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "rDqbAjr5wdq5Of94",
+          "name": "ChatGTP OPEN AI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/images/generations",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"model\": \"gpt-image-1.5\",\n    \"prompt\": \"{{ $json.escapedString }}\",\n    \"n\": 1,\n    \"size\": \"1024x1536\",\n    \"quality\":\"high\"\n  }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1392,
+        32
+      ],
+      "id": "a7962776-3bc7-43fc-8c74-f0b0bb33f2d9",
+      "name": "HTTP Request",
+      "credentials": {
+        "openAiApi": {
+          "id": "rDqbAjr5wdq5Of94",
+          "name": "ChatGTP OPEN AI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawContent = $json.output;\n\n// 1. Replace all line breaks with spaces\nlet cleaned = rawContent.replace(/\\n/g, ' ');\n\n// 2. Trim any extra spaces at the beginning and end\ncleaned = cleaned.trim();\n\n// 3. Escape backslashes and double quotes for JSON safety\nlet escaped = cleaned.replace(/\\\\/g, '\\\\\\\\').replace(/\"/g, '\\\\\"');\n\n// 4. Remove leading or trailing escaped quotes if accidentally included\nescaped = escaped.replace(/^\\\\\\\"/, '').replace(/\\\\\\\"$/, '');\n\n// 5. Return the cleaned and fully escaped string\nreturn [\n{\njson: {\nescapedString: escaped\n}\n}\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        32
+      ],
+      "id": "47bb2957-7f23-4f14-b044-801e15456247",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "data[0].b64_json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1600,
+        32
+      ],
+      "id": "e9e9e774-831d-4fa1-a7f3-6ee7f92ab495",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('AI Agent').item.json.output }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1w-iI4wXcwt1nWjrb3H_F9ZavKETazYHt",
+          "mode": "list",
+          "cachedResultName": "T-ShirtDesignsJMR",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1w-iI4wXcwt1nWjrb3H_F9ZavKETazYHt"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1856,
+        32
+      ],
+      "id": "17e7ce85-72bd-4873-9c6f-8927dcce17e1",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "mUDHOfxlznM6Fbhr",
+          "name": "Google Drive account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Analyze image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze image": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7db3de68-a865-47a4-bbfa-62147bbf9e34",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8e55a8aa0107ec85a64d143b000fd6cb6e5fa857fd478305daa40e205423c10c"
+  },
+  "id": "aT8NVgH0jZ1ptygl",
+  "tags": []
+}

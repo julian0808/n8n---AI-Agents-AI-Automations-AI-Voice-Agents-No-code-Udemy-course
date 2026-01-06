@@ -1,0 +1,164 @@
+{
+  "name": "Make Your AI Agent 3x Better with the \"Think\" Node",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        96,
+        80
+      ],
+      "id": "536c4015-818a-44ad-aa84-bb912ed42558",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "gpt-4o"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -80,
+        400
+      ],
+      "id": "97312541-aba4-4a56-9530-e35f3949a154",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "NxbbD8nxnw2aUIVM",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1,
+      "position": [
+        256,
+        400
+      ],
+      "id": "10c60815-cdec-4466-8635-c59cde9a942e",
+      "name": "Think"
+    },
+    {
+      "parameters": {
+        "content": "## AI Agent",
+        "height": 280,
+        "width": 700
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        -32
+      ],
+      "id": "7329d50a-5882-4f24-9a86-a2b91395f3bc",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Model",
+        "height": 300,
+        "width": 340,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        272
+      ],
+      "id": "1f3f9f4a-a252-4c3d-9559-2a63f839ee94",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Think Node",
+        "height": 300,
+        "width": 340,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        144,
+        272
+      ],
+      "id": "cf2a6cf1-d431-4fa9-87e3-f9e25bfbae70",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -128,
+        80
+      ],
+      "id": "bc8f75cc-e202-400d-8704-51199b40f70e",
+      "name": "When chat message received",
+      "webhookId": "2cd420dd-19b5-4ec7-aca1-f2ae1859a0ba"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d277f90f-8b6d-4076-85fc-7b818834ee43",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "601f331f096ddbc72cb0830bfe9f77783a14c4627e32a5903c7072f1e52c17d5"
+  },
+  "id": "7JsBx3lkiTELpafY",
+  "tags": []
+}

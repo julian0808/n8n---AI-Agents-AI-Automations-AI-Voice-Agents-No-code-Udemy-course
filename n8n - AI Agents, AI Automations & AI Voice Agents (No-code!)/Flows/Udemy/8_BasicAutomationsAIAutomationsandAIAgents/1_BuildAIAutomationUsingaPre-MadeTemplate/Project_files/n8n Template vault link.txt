@@ -1,0 +1,5 @@
+
+n8n Templates Vault link
+
+Link:
+https://n8n.io/workflows/2722-email-summary-agent/

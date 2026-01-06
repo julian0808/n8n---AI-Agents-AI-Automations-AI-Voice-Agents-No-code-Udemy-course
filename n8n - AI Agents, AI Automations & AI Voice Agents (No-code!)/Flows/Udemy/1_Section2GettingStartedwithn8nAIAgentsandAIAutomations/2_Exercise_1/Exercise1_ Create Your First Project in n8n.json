@@ -1,0 +1,178 @@
+{
+  "name": "Exercise1: Create Your First Project in n8n",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1bFLHKL_XUVZjtJ33s3Gz_YHX0_9WUl6hJI7DfmHwps0",
+          "mode": "list",
+          "cachedResultName": "N8n_2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bFLHKL_XUVZjtJ33s3Gz_YHX0_9WUl6hJI7DfmHwps0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bFLHKL_XUVZjtJ33s3Gz_YHX0_9WUl6hJI7DfmHwps0/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "fc8183b2-380c-4604-8f82-f04bd3fe20c1",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "o2GyGQuOUzSU0U7U",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C094JG1V334",
+          "mode": "list",
+          "cachedResultName": "ai_test"
+        },
+        "text": "=New client is here please handle that:\nName:{{ $json.Name }}\nEmail:{{ $json.Email }}\nPhone Number:{{ $json['Phone Number'] }}\nDescription: {{ $json.Description }}\n",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "5c27dffc-0baa-415c-8e6b-c7ed9ac111c8",
+      "name": "Send a message",
+      "webhookId": "8c3f26c0-c1d7-4e26-aacc-b18820344d0f",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "wMoqixgW7DhrndR4",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Google Sheets Trigger').item.json.Email }}",
+        "subject": "Thank you for contacting us!",
+        "emailType": "text",
+        "message": "=Hey {{ $('Google Sheets Trigger').item.json.Name }}\nThank you for contacting us, we will share more details with you soon.\n\nBest Regards, \nDFA Course Academy",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "26de40bb-b0e2-4341-bd04-518c33846554",
+      "name": "Send a message1",
+      "webhookId": "4d197958-a8f1-4340-9cf9-c23127ab5227",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "retryOnFail": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9Opor4mwv7LYPkKg",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "givenName": "={{ $('Google Sheets Trigger').item.json.Name }}",
+        "additionalFields": {
+          "phoneUi": {
+            "phoneValues": [
+              {
+                "type": "mobile",
+                "value": "={{ $('Google Sheets Trigger').item.json['Phone Number'] }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleContacts",
+      "typeVersion": 1,
+      "position": [
+        624,
+        0
+      ],
+      "id": "c13edce8-184a-4982-a6b0-5faa58090ab6",
+      "name": "Create a contact",
+      "credentials": {
+        "googleContactsOAuth2Api": {
+          "id": "2R2l7ooK3WLW99XI",
+          "name": "Google Contacts account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Create a contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e9c4b895-372b-4553-a8af-333dace01236",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "601f331f096ddbc72cb0830bfe9f77783a14c4627e32a5903c7072f1e52c17d5"
+  },
+  "id": "VZOl3Hf2tCfExjkm",
+  "tags": []
+}

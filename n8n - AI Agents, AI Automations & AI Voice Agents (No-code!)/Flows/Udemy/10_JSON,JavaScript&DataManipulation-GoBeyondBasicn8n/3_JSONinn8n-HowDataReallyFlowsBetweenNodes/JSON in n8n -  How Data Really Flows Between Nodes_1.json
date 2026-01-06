@@ -1,0 +1,55 @@
+{
+  "name": "JSON in n8n -  How Data Really Flows Between Nodes",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "33653a21-80c9-4a20-95bb-ac89075dc98b",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"firstName\": \"Damian\",\n  \"last_name\": \"Dan\", \n  \"age\": 28,\n  \"isActive\": true,\n  \"city\": \"Bangkok\",\n  \"skills\": [\"JavaScript\", \"Python\", \"N8N\"]\n}",
+        "options": {}
+      },
+      "id": "392ccedd-3ea7-4d1f-88f1-a3f61768d708",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -80,
+        -64
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2974a054-1bcf-4bfc-9f9b-c8b5a7b13267",
+  "meta": {
+    "instanceId": "601f331f096ddbc72cb0830bfe9f77783a14c4627e32a5903c7072f1e52c17d5"
+  },
+  "id": "RZR9qBJPqRdqhkU7",
+  "tags": []
+}

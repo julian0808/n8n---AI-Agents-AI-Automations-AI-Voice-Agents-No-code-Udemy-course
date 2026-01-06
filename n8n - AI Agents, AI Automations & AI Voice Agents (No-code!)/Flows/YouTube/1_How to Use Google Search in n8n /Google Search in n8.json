@@ -1,0 +1,66 @@
+{
+  "name": "Google Search in n8",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "=https://www.googleapis.com/customsearch/v1?key=AIzaSyD_OvoAI7Q-9GenE9FP9vuafvDX37ZMs64&cx=62f8b9965fdfa48e1&q={{ $json['Search Query'] }}\n\n\n\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -160,
+        0
+      ],
+      "id": "9583f623-3ea9-439c-a5e7-7995fa5ecc38",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "formTitle": "Google Search",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Search Query",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -400,
+        0
+      ],
+      "id": "c9d1bea7-6b6b-41d9-aadc-888178fcd68b",
+      "name": "On form submission",
+      "webhookId": "106dbc95-4657-428e-baea-ccb3d444fc0f"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e2574ed5-331c-4cac-b0b6-5e937d1ba77c",
+  "meta": {
+    "instanceId": "601f331f096ddbc72cb0830bfe9f77783a14c4627e32a5903c7072f1e52c17d5"
+  },
+  "id": "J98azkWgCrvW9Iro",
+  "tags": []
+}

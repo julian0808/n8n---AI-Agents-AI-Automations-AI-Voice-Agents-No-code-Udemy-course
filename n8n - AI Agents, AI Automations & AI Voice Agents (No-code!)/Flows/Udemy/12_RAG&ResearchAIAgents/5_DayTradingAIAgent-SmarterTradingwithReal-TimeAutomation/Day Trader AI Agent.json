@@ -1,0 +1,548 @@
+{
+  "name": "Day Trader AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## News Processing",
+        "height": 336,
+        "width": 1344
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        -80
+      ],
+      "id": "fcaff928-d45d-4652-9b51-2fe0fb868e4c",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Price Data Collection (Candle Intervals)",
+        "height": 608,
+        "width": 1344,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        272
+      ],
+      "id": "8ed06b8d-498a-4c86-a27e-597623b43bed",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Outputs",
+        "height": 608,
+        "width": 992,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        736,
+        272
+      ],
+      "id": "49e615ee-3dc9-4c29-b6fd-c43a615fd4be",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -432,
+        512
+      ],
+      "id": "7461ecaa-e1eb-48fa-a5ff-bf8f09240b5a",
+      "name": "Telegram Trigger",
+      "webhookId": "657143d7-8bb2-42c7-9bcb-636f3935fb2b",
+      "credentials": {
+        "telegramApi": {
+          "id": "EOcSTFdmqImAqWgV",
+          "name": "jmrDemo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://api.twelvedata.com/time_series?symbol=AAPL&interval=1day&apikey=e2672674e1f7481d8cb30561a77f24a0",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "symbol",
+              "value": "{ { $json.message.text }}"
+            },
+            {
+              "name": "interval",
+              "value": "1min"
+            },
+            {
+              "name": "outputsize",
+              "value": "100"
+            },
+            {
+              "name": "apikey",
+              "value": "e2672674e1f7481d8cb30561a77f24a0"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -112,
+        368
+      ],
+      "id": "b00224b5-d655-4c35-8726-810f418ea2e7",
+      "name": "1 Minute Interval"
+    },
+    {
+      "parameters": {
+        "url": "https://api.twelvedata.com/time_series?symbol=AAPL&interval=1day&apikey=e2672674e1f7481d8cb30561a77f24a0",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "symbol",
+              "value": "{ { $json.message.text }}"
+            },
+            {
+              "name": "interval",
+              "value": "15min"
+            },
+            {
+              "name": "outputsize",
+              "value": "100"
+            },
+            {
+              "name": "apikey",
+              "value": "e2672674e1f7481d8cb30561a77f24a0"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -112,
+        528
+      ],
+      "id": "98a0e6fd-b6e6-4dc7-8c78-94ea703d15ee",
+      "name": "15 Minute Interval1"
+    },
+    {
+      "parameters": {
+        "url": "https://api.twelvedata.com/time_series?symbol=AAPL&interval=1day&apikey=e2672674e1f7481d8cb30561a77f24a0",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "symbol",
+              "value": "{ { $json.message.text }}"
+            },
+            {
+              "name": "interval",
+              "value": "30min"
+            },
+            {
+              "name": "outputsize",
+              "value": "100"
+            },
+            {
+              "name": "apikey",
+              "value": "e2672674e1f7481d8cb30561a77f24a0"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -128,
+        720
+      ],
+      "id": "65b59da9-878f-4650-bf43-0d7e98e29955",
+      "name": "30 Minute Interval2"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        160,
+        480
+      ],
+      "id": "34de5b2d-13d8-4726-ab34-33f69013bd31",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "url": "https://newsapi.org/v2/everything",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "{ { $json.message.text }}"
+            },
+            {
+              "name": "from",
+              "value": "{ { $today.minus({ days: 2 }).toFormat('yyyy-MM-dd') }}"
+            },
+            {
+              "name": "apikey",
+              "value": "cbbb29ce63fd410790118e01f577e26b"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -240,
+        32
+      ],
+      "id": "514626b4-ffd1-417c-8b0d-e6b5f93a6dc5",
+      "name": "Get News"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "=You are a highly intelligent and accurate sentiment analyzer specializing in the financial markets.\nAnalyze the sentiment of the provided text.\n\n- Evaluate immediate market reaction, news impact, and technical volatility.\n- Classify the sentiment as: \"Positive\", \"Neutral\", or \"Negative\".\n\n- Provide a score between -1 (very negative) and 1 (very positive).\n- Give a short rationale explaining the sentiment.\n\nYour output must be a ** JSON object** with:\n- \"category\"\n- \"score\"\n- \"rationale\"\n\nOnly return the JSON. Example:\n{\n\"shortTermSentiment\": {\n\"category\": \"Positive\",\n\"score\": 0.7 ,\n\"rationale\": \"...\"\n}\n}\n\nNow analyze the following text and return only the JSON:\n{{ JSON.stringify($json.articles) }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        192,
+        32
+      ],
+      "id": "9841fc55-8874-47cf-b454-8089cfa55caf",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "rDqbAjr5wdq5Of94",
+          "name": "ChatGTP OPEN AI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        336,
+        496
+      ],
+      "id": "61c515d9-d70c-4a50-b418-bb941cf9d726",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "jsCode": "const root = items[0].json;\n\n// extract datasets\nconst data1m = root.data[0]; // 1min\nconst data15m = root.data[1]; // 15min\nconst data30m = root.data[2]; // 30min\n\n// standardize format\nfunction normalize(values) {\n  return values\n    .map(v => ({\n      time: new Date(v.datetime),\n      open: parseFloat(v.open),\n      high: parseFloat(v.high),\n      low: parseFloat(v.low),\n      close: parseFloat(v.close),\n    }))\n    .sort((a, b) => a.time - b.time);\n}\n\nreturn [\n  {\n    json: {\n      ticker: data1m.meta.symbol,\n      candles1m: normalize(data1m.values),\n      candles15m: normalize(data15m.values),\n      candles30m: normalize(data30m.values),\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        496
+      ],
+      "id": "6f0af0b2-8fd7-4d5d-b9c3-3c1b20420498",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        848,
+        464
+      ],
+      "id": "caf82048-b574-4f8f-9b86-94d17e57ddbf",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        992,
+        464
+      ],
+      "id": "4b869950-60de-462c-a074-7e4947a47c7e",
+      "name": "Aggregate1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=** Purpose **\n\nYou are a professional day trader.\nBased on the candle data and sentiment analysis provided below, give one clear trading recommendation: Buy, Sell, or Hold.\n\n\n** Your decision must consider **\n\n- Price action from 1m, 15m, and 1h candles\n- Overall sentiment over the last 24h\n\n\n** Then return the following details **\n\n- Trade Action (Buy / Sell / Hold — based on analysis)\n- Entry Price\n- Stop-Loss\n- Target Price\n- Data for Review\n\nCandle Data:\n{{ JSON.stringify($json.data[0]) }}\n\nSentiment (Past 24h):\n{{ JSON.stringify($json.data[1]) }}\n\n** Each candle includes:\n\n- timeframe: “1m”, “15m”, or “1h”\n- candles: [openTime, open, high, low, close, volume, …]\n\nSteps to Decide:\n\n- Group candles by timeframe\n- Use 1m & 15m candles with RSI, MACD, and trendlines for timing\n- Confirm trend using 1h data\n- Use sentiment to finalize the recommendation\n- Your Output Format (No explanation text!):\n\nYour Output Format (No explanation text!):\n\n- Trade Action: BUY | SELL | HOLD\n- Entry Price: <number>\n- Stop-Loss: <number>\n- Target Price: <number>\n\n",
+        "options": {
+          "systemMessage": "=** Response Format **\n- Technical Recommendation:\n<BUY | SELL | HOLD>\n- Entry Price:\n<number or N/A>\n- Stop-Loss:\n<number or N/A>\n- Target/Exit Price:\n<number or N/A>\n- Hold or Exit Decision:\n<Hold | Exit>"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        1152,
+        464
+      ],
+      "id": "98d27d68-0869-4958-b169-8498a0fae292",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1120,
+        688
+      ],
+      "id": "abafafd7-530f-45f0-9c61-618d45d1f6ca",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "rDqbAjr5wdq5Of94",
+          "name": "ChatGTP OPEN AI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1504,
+        464
+      ],
+      "id": "866bce4f-287d-4117-bbb3-367b77b8ce79",
+      "name": "Send a text message",
+      "webhookId": "68adf5f1-80d0-4f57-b48b-7f3e16b9cffb",
+      "credentials": {
+        "telegramApi": {
+          "id": "EOcSTFdmqImAqWgV",
+          "name": "jmrDemo"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "1 Minute Interval",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "15 Minute Interval1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "30 Minute Interval2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get News",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "30 Minute Interval2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "15 Minute Interval1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "1 Minute Interval": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get News": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ad2dcea8-08f7-4967-baa6-1a9be0b71e92",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8e55a8aa0107ec85a64d143b000fd6cb6e5fa857fd478305daa40e205423c10c"
+  },
+  "id": "vKUVmjKHE5xoIYaD",
+  "tags": []
+}

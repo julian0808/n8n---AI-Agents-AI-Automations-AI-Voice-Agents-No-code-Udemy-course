@@ -1,0 +1,188 @@
+{
+  "name": "2_ExerciseAutomateBetweenGoogleDriveandAirtable",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1nYmkLb-REn61LuEPUK2XEjHUay41GBrf",
+          "mode": "list",
+          "cachedResultName": "DemoJMR",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1nYmkLb-REn61LuEPUK2XEjHUay41GBrf"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "debfbd70-9e18-4c40-a4d6-d0569d60a294",
+      "name": "Google Drive Trigger",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "lu0HD1iLmICbRmP2",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "share",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "permissionsUi": {
+          "permissionsValues": {
+            "role": "writer",
+            "type": "user",
+            "emailAddress": "julianm08@gmail.com"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "2b5577b9-ae16-44ec-9cfb-53321a163a29",
+      "name": "Share file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "lu0HD1iLmICbRmP2",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appxip88jek8FnpOv",
+          "mode": "list",
+          "cachedResultName": "Untitled Base",
+          "cachedResultUrl": "https://airtable.com/appxip88jek8FnpOv"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblunU3UN0NBXk7wt",
+          "mode": "list",
+          "cachedResultName": "Table 1",
+          "cachedResultUrl": "https://airtable.com/appxip88jek8FnpOv/tblunU3UN0NBXk7wt"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "# File ID": "={{ $('Google Drive Trigger').item.json.permissions[0].id }}",
+            "Creation Time": "={{ $('Google Drive Trigger').item.json.createdTime }}",
+            "Recipient Email": "julianm08@gmail.com"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "# File ID",
+              "displayName": "# File ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Creation Time",
+              "displayName": "Creation Time",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Recipient Email",
+              "displayName": "Recipient Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "d51c9dcc-51df-4de7-a346-c6726b20b280",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "EfczwSnGXKO7HMh2",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Drive Trigger": {
+      "main": [
+        [
+          {
+            "node": "Share file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Share file": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "797777ee-3d8b-4fa2-a215-f5cbea489e05",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "601f331f096ddbc72cb0830bfe9f77783a14c4627e32a5903c7072f1e52c17d5"
+  },
+  "id": "myndc5fuAGTLLRPH",
+  "tags": []
+}

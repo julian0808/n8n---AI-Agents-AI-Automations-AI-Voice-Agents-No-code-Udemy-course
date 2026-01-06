@@ -1,0 +1,311 @@
+{
+  "name": "Linkedln Scaper 3",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        -16
+      ],
+      "id": "d433355e-0959-454c-adfa-37894d99635b",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "15BG-Vni1xsP1KnxZZQ4L0LF34KrXFn1WQ63caNlvFiA",
+          "mode": "list",
+          "cachedResultName": "Name List 30 Day Challenge",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15BG-Vni1xsP1KnxZZQ4L0LF34KrXFn1WQ63caNlvFiA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Name List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15BG-Vni1xsP1KnxZZQ4L0LF34KrXFn1WQ63caNlvFiA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -128,
+        -16
+      ],
+      "id": "597011e3-8cd6-44da-a70f-91335f1da00d",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "omoFqHTEhk4i71bI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "['Name '], City",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        80,
+        -16
+      ],
+      "id": "966a6955-8c84-4ffa-b43e-e4685297e4dc",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        288,
+        -16
+      ],
+      "id": "210445e6-0a56-4f82-aa62-d5d20fc7a350",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "url": "=https://www.googleapis.com/customsearch/v1?key=AIzaSyD_OvoAI7Q-9GenE9FP9vuafvDX37ZMs64&cx=62f8b9965fdfa48e1&q={{ $json['[\\'Name \\']'] }}+{{ $json.City }}+Linkedln\n\n\n\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        528,
+        48
+      ],
+      "id": "fb4758aa-9a84-442c-9651-4d1c02280f6f",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "chatgpt-4o-latest",
+          "mode": "list",
+          "cachedResultName": "CHATGPT-4O-LATEST"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=This is the search query used to get the following results:\n {{ $json.queries.request[0].searchTerms }}\nThis is the organic google search content that showed up:\n{{ JSON.stringify($json.items) }}\n"
+            },
+            {
+              "role": "system",
+              "content": "#Role: You are an expert in finding peoples LinkedIn profile by looking provided. You always get provided the exact search query used to get ti name of the person you are looking for.\n\n#Task: Your task is to look carefully at the organic search results pre LinkedIn account url\n\n#How to solve our task:\n\n-Always start Dy looking at the entire provided content \n-Analyze carefully which is most likely the right LinkedIn url \n-A persons LinkedIn url ALWAYS starts like that: https://www.linkedin. \n-Only output a url if you are at least 90 percent sure you got the rig \n-If your results don't meet the 90 percent confidence threshold just ou\n\n#Output structure. Only output valid JSON and always use the same JSON key name:\n\n{\n\"LinkedIn URL\": \"....\" \n}\n\n#Important \n-Never make up information \n-Never just guess \n-Always respect the confidence threshold\n"
+            },
+            {
+              "role": "system",
+              "content": "#0utput structure. Only output valid JSON and always us\n\n{ \n\"LinkedIn_URL\": \"....\"\n}\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        736,
+        48
+      ],
+      "id": "00027024-c49f-463a-81f4-9c0eeaed1e9a",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "NxbbD8nxnw2aUIVM",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "15BG-Vni1xsP1KnxZZQ4L0LF34KrXFn1WQ63caNlvFiA",
+          "mode": "list",
+          "cachedResultName": "Name List 30 Day Challenge",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15BG-Vni1xsP1KnxZZQ4L0LF34KrXFn1WQ63caNlvFiA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Name List",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15BG-Vni1xsP1KnxZZQ4L0LF34KrXFn1WQ63caNlvFiA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name ": "={{ $('Loop Over Items').item.json['[\\'Name \\']'] }}",
+            "Linkedln": "={{ $json.output[0].content[0].text }}"
+          },
+          "matchingColumns": [
+            "Name "
+          ],
+          "schema": [
+            {
+              "id": "Name ",
+              "displayName": "Name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "City",
+              "displayName": "City",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Linkedln",
+              "displayName": "Linkedln",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1088,
+        48
+      ],
+      "id": "1e52142a-f968-44fa-ac14-156ef20a38b1",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "omoFqHTEhk4i71bI",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2d6d0ead-05a4-4f80-b3c3-e0007dd9d086",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "601f331f096ddbc72cb0830bfe9f77783a14c4627e32a5903c7072f1e52c17d5"
+  },
+  "id": "1V5tWxrhjbUhMiGb",
+  "tags": []
+}

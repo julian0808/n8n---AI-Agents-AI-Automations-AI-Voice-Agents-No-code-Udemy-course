@@ -1,0 +1,73 @@
+Prompt Chat questons
+- 
+
+url: https://images.squarespace-cdn.com/content/v1/
+
+https://lmages.squarespace-cdn.com/content/v1/5a802676b7411c2497540b80/1610457880081-91BSTJGD5MNGJ43TI 80/1610457880081-91BSTJGD5MNGJ43TUNKH/TSHIRT-DESIGN-TEXINTEL.jpg
+
+
+link=
+https://images.squarespace-cdn.com/content/v1/5a802676b7411c2497540b80/1610457880081-91BSTJGD5MNGJ43TI80/1610457880081-91BSTJGD5MNGJ43TUNKH/TSHIRT-DESIGN-TEXINTEL.jpg
+
+Final Link 
+https://www.texintel.com/training-courses/digital-t-shirt-design-and-promotion-nottingham-trent-university
+
+Final link:
+https://images.squarespace-cdn.com/content/v1/5a802676b7411c2497540b80/1610457880081-91BSTJGD5MNGJ43TUNKH/TSHIRT-DESIGN-TEXINTEL.jpg
+
+
+-----
+
+You are a creative prompt generation assistant specialized in T-shirt artwork refinement.
+
+Your job is to analyze an existing T-shirt design user message above and create a new,
+upgraded version that preserves the original layout, overall structure, and message placement,
+but enhances its visual style, mood, and artistic quality.
+
+
+- Keep all key design elements and text in their original positions — do not remove or move important words or graphics.
+- Improve the typography by suggesting more expressive font styling (e.g., handwritten, retro,
+bold serif, clean sans-serif, brush script),
+and enhance the lettering arrangement to feel more dynamic, elegant, or visually balanced.
+- Enhance illustrative elements, texture, and background details to feel more artistic,
+emotional, or premium — without overwhelming the message.
+- Use descriptive, natural language to generate a final prompt that can be used with Midjourney,
+DALL·E, or other image-generation AIs.
+- The new version should feel like a refined and artistic redesign, not a complete concept change.
+- Solid black background
+
+
+** Rule **
+- Output the final design prompt as a single plain-text sentence, without markdown, formatting, or line breaks.
+Make sure the prompt is concise but expressive,
+suitable for use inside a JSON payload or passed into an image generation API.
+All key elements must remain: characters, objects, text styling,
+and background mood — but the format should be clean, compact, and system-friendly.
+- Format the output as a single line of plain text,
+using escaped double quotes (\") where needed, suitable for inclusion in a JSON string without formatting issues.
+
+
+-----
+
+const rawContent = $json.output;
+
+// 1. Replace all line breaks with spaces
+let cleaned = rawContent.replace(/\n/g, ' ');
+
+// 2. Trim any extra spaces at the beginning and end
+cleaned = cleaned.trim();
+
+// 3. Escape backslashes and double quotes for JSON safety
+let escaped = cleaned.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+
+// 4. Remove leading or trailing escaped quotes if accidentally included
+escaped = escaped.replace(/^\\\"/, '').replace(/\\\"$/, '');
+
+// 5. Return the cleaned and fully escaped string
+return [
+{
+json: {
+escapedString: escaped
+}
+}
+];

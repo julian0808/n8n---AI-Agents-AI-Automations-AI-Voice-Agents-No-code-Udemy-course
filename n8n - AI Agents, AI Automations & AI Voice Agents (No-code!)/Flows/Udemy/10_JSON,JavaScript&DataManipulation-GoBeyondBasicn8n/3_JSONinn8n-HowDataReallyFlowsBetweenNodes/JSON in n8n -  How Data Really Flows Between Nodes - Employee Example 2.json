@@ -1,0 +1,523 @@
+{
+  "name": "JSON in n8n -  How Data Really Flows Between Nodes - Employee Example",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c11acc10-7ff1-4a8c-95e5-62da17e57b9f",
+      "name": "When clicking \"Test Workflow\"",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "firstName",
+              "value": "John",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "lastName",
+              "value": "Smith",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "age",
+              "value": 32,
+              "type": "number"
+            },
+            {
+              "id": "4",
+              "name": "email",
+              "value": "john@example.com",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "isActive",
+              "value": "true",
+              "type": "boolean"
+            },
+            {
+              "id": "6",
+              "name": "department",
+              "value": "Engineering",
+              "type": "string"
+            },
+            {
+              "id": "7",
+              "name": "city",
+              "value": "New York",
+              "type": "string"
+            },
+            {
+              "id": "8",
+              "name": "salary",
+              "value": 75000,
+              "type": "number"
+            },
+            {
+              "id": "9",
+              "name": "skills",
+              "value": [
+                "JavaScript",
+                "Python",
+                "React"
+              ],
+              "type": "array"
+            },
+            {
+              "id": "10",
+              "name": "joinDate",
+              "value": "2023-01-15",
+              "type": "string"
+            },
+            {
+              "id": "11",
+              "name": "employeeId",
+              "value": "EMP001",
+              "type": "string"
+            },
+            {
+              "id": "12",
+              "name": "experience",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "13",
+              "name": "isManager",
+              "value": "false",
+              "type": "boolean"
+            },
+            {
+              "id": "14",
+              "name": "phone",
+              "value": "+1-555-0123",
+              "type": "string"
+            },
+            {
+              "id": "15",
+              "name": "projectCount",
+              "value": 3,
+              "type": "number"
+            },
+            {
+              "id": "16",
+              "name": "rating",
+              "value": 4.5,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "227813f3-14fe-4285-a2f4-0f227600d63b",
+      "name": "Employee 1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "firstName",
+              "value": "Sarah",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "lastName",
+              "value": "Johnson",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "age",
+              "value": 28,
+              "type": "number"
+            },
+            {
+              "id": "4",
+              "name": "email",
+              "value": "sarah@example.com",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "isActive",
+              "value": "true",
+              "type": "boolean"
+            },
+            {
+              "id": "6",
+              "name": "department",
+              "value": "Marketing",
+              "type": "string"
+            },
+            {
+              "id": "7",
+              "name": "city",
+              "value": "Los Angeles",
+              "type": "string"
+            },
+            {
+              "id": "8",
+              "name": "salary",
+              "value": 68000,
+              "type": "number"
+            },
+            {
+              "id": "9",
+              "name": "skills",
+              "value": [
+                "SEO",
+                "Content Marketing",
+                "Analytics"
+              ],
+              "type": "array"
+            },
+            {
+              "id": "10",
+              "name": "joinDate",
+              "value": "2022-09-12",
+              "type": "string"
+            },
+            {
+              "id": "11",
+              "name": "employeeId",
+              "value": "EMP002",
+              "type": "string"
+            },
+            {
+              "id": "12",
+              "name": "experience",
+              "value": 3,
+              "type": "number"
+            },
+            {
+              "id": "13",
+              "name": "isManager",
+              "value": "true",
+              "type": "boolean"
+            },
+            {
+              "id": "14",
+              "name": "phone",
+              "value": "+1-555-0456",
+              "type": "string"
+            },
+            {
+              "id": "15",
+              "name": "projectCount",
+              "value": 7,
+              "type": "number"
+            },
+            {
+              "id": "16",
+              "name": "rating",
+              "value": 4.8,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0e990e34-4a9e-4d53-a1db-77d3d479aafe",
+      "name": "Employee 2",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "firstName",
+              "value": "Michael",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "lastName",
+              "value": "Davis",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "age",
+              "value": 35,
+              "type": "number"
+            },
+            {
+              "id": "4",
+              "name": "email",
+              "value": "michael@example.com",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "isActive",
+              "value": "true",
+              "type": "boolean"
+            },
+            {
+              "id": "6",
+              "name": "department",
+              "value": "Sales",
+              "type": "string"
+            },
+            {
+              "id": "7",
+              "name": "city",
+              "value": "Chicago",
+              "type": "string"
+            },
+            {
+              "id": "8",
+              "name": "salary",
+              "value": 82000,
+              "type": "number"
+            },
+            {
+              "id": "9",
+              "name": "skills",
+              "value": [
+                "CRM",
+                "Negotiation",
+                "Lead Generation"
+              ],
+              "type": "array"
+            },
+            {
+              "id": "10",
+              "name": "joinDate",
+              "value": "2021-03-08",
+              "type": "string"
+            },
+            {
+              "id": "11",
+              "name": "employeeId",
+              "value": "EMP003",
+              "type": "string"
+            },
+            {
+              "id": "12",
+              "name": "experience",
+              "value": 8,
+              "type": "number"
+            },
+            {
+              "id": "13",
+              "name": "isManager",
+              "value": "true",
+              "type": "boolean"
+            },
+            {
+              "id": "14",
+              "name": "phone",
+              "value": "+1-555-0789",
+              "type": "string"
+            },
+            {
+              "id": "15",
+              "name": "projectCount",
+              "value": 12,
+              "type": "number"
+            },
+            {
+              "id": "16",
+              "name": "rating",
+              "value": 4.7,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2fda533d-cdcc-4c3a-96f1-80e9815e9028",
+      "name": "Employee 3",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        288
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "firstName",
+              "value": "Emma",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "lastName",
+              "value": "Wilson",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "age",
+              "value": 26,
+              "type": "number"
+            },
+            {
+              "id": "4",
+              "name": "email",
+              "value": "emma@example.com",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "isActive",
+              "value": "false",
+              "type": "boolean"
+            },
+            {
+              "id": "6",
+              "name": "department",
+              "value": "Design",
+              "type": "string"
+            },
+            {
+              "id": "7",
+              "name": "city",
+              "value": "Austin",
+              "type": "string"
+            },
+            {
+              "id": "8",
+              "name": "salary",
+              "value": 72000,
+              "type": "number"
+            },
+            {
+              "id": "9",
+              "name": "skills",
+              "value": [
+                "Figma",
+                "Photoshop",
+                "UI Design"
+              ],
+              "type": "array"
+            },
+            {
+              "id": "10",
+              "name": "joinDate",
+              "value": "2023-07-20",
+              "type": "string"
+            },
+            {
+              "id": "11",
+              "name": "employeeId",
+              "value": "EMP004",
+              "type": "string"
+            },
+            {
+              "id": "12",
+              "name": "experience",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "13",
+              "name": "isManager",
+              "value": "false",
+              "type": "boolean"
+            },
+            {
+              "id": "14",
+              "name": "phone",
+              "value": "+1-555-0321",
+              "type": "string"
+            },
+            {
+              "id": "15",
+              "name": "projectCount",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "16",
+              "name": "rating",
+              "value": 4.3,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "de30add5-6672-416f-9139-fcdebd455ab4",
+      "name": "Employee 4",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        432
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking \"Test Workflow\"": {
+      "main": [
+        [
+          {
+            "node": "Employee 1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Employee 2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Employee 3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Employee 4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "9070db7a-ad8c-4c5b-8e59-293a5f03e74a",
+  "meta": {
+    "instanceId": "601f331f096ddbc72cb0830bfe9f77783a14c4627e32a5903c7072f1e52c17d5"
+  },
+  "id": "5RAi8xXLkUuwTnZj",
+  "tags": []
+}

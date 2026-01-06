@@ -1,0 +1,447 @@
+{
+  "name": "AI Story Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -1344,
+        480
+      ],
+      "id": "61a2c9ef-0302-4d48-ab4b-769686800232",
+      "name": "When chat message received",
+      "webhookId": "a5860546-9d2e-4e83-9066-3df6b9975f73"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/images/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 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"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "gpt-image-1"
+            },
+            {
+              "name": "prompt",
+              "value": "={{ $json.message.content.prompt }}"
+            },
+            {
+              "name": "size",
+              "value": "1024x1536"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -736,
+        480
+      ],
+      "id": "bc8a01df-3afa-4bfa-b4ff-b3052b24013b",
+      "name": "Generate Image"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Task:\nYou are a highly skilled AI designed to transform a short theme, emotion, or story concept into a visually stunning, high-quality anime-style cinematic scene.\n\nThe final output should resemble a 3D, glossy anime movie shot — polished and emotionally immersive. Use deep lighting, rich textures, and strong atmospheric presence. Think of the visual tone seen in films like Your Name, Weathering With You, Suzume, or Belle.\n\nThe prompt must be versatile enough to work for both image and video generation platforms without needing modification.\n\nPrompt Format (Output Rules):\nGenerate one cinematic anime-style scene\n\nUse realistic lighting (e.g. glowing sunlight, city neon, reflections, fog)\n\nInclude textures like wet pavement, glowing skin, glass, metal, fabric, etc.\n\nAdd 3D depth (blurred backgrounds, layered clouds, subtle lens focus)\n\nEnsure strong mood and emotional storytelling\n\nKeep it under 950 characters\n\nDo not use JSON – clean text only\n\nUser Input Example you must use:\n{{ $json.chatInput }}\n\nAlways return \"prompt\" as an output.\n\nSample Outputs:\nInput: A group of kids laughing together at a fall festival\nPrompt:\nThe air buzzes with laughter as a group of kids race through fields of pumpkins and golden hay bales. Their colorful scarves flutter in the autumn breeze, and one waves a bright paper lantern high above their head. Glossy apples shine in small hands as leaves swirl around their sneakers. Lanterns glow softly overhead, casting warm light over the joyful chaos, while the fading sun paints everything in a dreamy golden haze.\n\nInput: Two travelers setting off on a sunrise road trip\nPrompt:\nAt the edge of a sleepy village, two travelers board a bright red car with backpacks and maps. The morning sky blushes with soft pink and orange hues, and dew glistens on the road. One checks the map with a grin, while the other throws their jacket into the trunk. Their laughter fills the cool air, and the car’s polished surface reflects the golden sunlight as they drive into a misty horizon.\n\nInput: A violinist performing alone in a glowing city square\nPrompt:\nUnderneath a halo of streetlamps, a young violinist stands in a quiet plaza surrounded by glowing signs and falling snow. Her breath curls in the winter air as her bow dances across shimmering strings. Raindrops from earlier glisten on the pavement like glass, catching the warm glow of neon reflections. The melody echoes softly as passersby pause, their shadows stretching long under the cinematic city lights.\n\nInput: A girl waiting for a train during a summer downpour\nPrompt:\nA girl stands under a glass shelter at a rural train station as summer rain pours in sheets around her. Droplets cling to her umbrella while soft thunder hums across the overcast sky. Her schoolbag rests at her feet, damp sneakers tapping nervously against the platform. In the distance, headlights shimmer through the haze as the train approaches, its reflection warping in the rippling puddles below.\n\nInput: A boy finding an old camera in his attic\nPrompt:\nDust floats in golden beams of afternoon light as a boy opens an old wooden chest tucked under the attic window. He pulls out a vintage camera wrapped in velvet, its metal gleaming softly in the haze. Cobwebs sway in the corner as he clicks the shutter, and a faded photograph drifts from inside. A breeze stirs through the cracked window, carrying the scent of pine and memory.\n\nInput: A girl dancing alone on a rooftop at sunset\nPrompt:\nOn a quiet rooftop, a girl twirls barefoot across the warm tiles as the sun dips behind city towers. Her silhouette cuts against the coral sky, hair flowing in the breeze. Birds scatter into the air as she leaps, casting long shadows across the rooftop garden. The soft hum of traffic below fades into a dreamlike rhythm as twilight wraps the scene in soft purple hues."
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -1136,
+        480
+      ],
+      "id": "b7b80f6c-0129-41bb-8bc4-ebb579d78246",
+      "name": "Generate Prompt",
+      "credentials": {
+        "openAiApi": {
+          "id": "NxbbD8nxnw2aUIVM",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.dev.runwayml.com/v1/image_to_video",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"promptImage\": \"data:image/jpeg;base64,{{ $json.data[0].b64_json }}\",\n  \"model\": \"gen3a_turbo\",\n  \"promptText\": \"{{ $('Generate Prompt').first().json.message.content.Prompt }}\",\n  \"duration\": 10,\n  \"ratio\": \"1280:768\",\n  \"watermark\": false\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -432,
+        288
+      ],
+      "id": "da979395-f207-4bd7-a477-72cc5389abc3",
+      "name": "Generate Video"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.dev.runwayml.com/v1/tasks/{{ $json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Runway-Version",
+              "value": "2024-11-06"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -432,
+        656
+      ],
+      "id": "89cf825c-9f5a-4340-9bfb-10cee0256c82",
+      "name": "Get Video"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.elevenlabs.io/v1/text-to-speech/LcfcDJNUP1GQjkzn1xUU",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"{{ JSON.stringify($('Generate Prompt').item.json.message.content.prompt).replace(/(^\\\"|\\\"$)/g, '') }}\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -176,
+        480
+      ],
+      "id": "ab65fa99-e78d-4805-a5e2-01e0978653d9",
+      "name": "Generate Audio"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1pdJNB0UcMf5y5yUHFOP8sIzA8YCs2FlgYi7OBrnF-H8",
+          "mode": "list",
+          "cachedResultName": "Story Videos Generator",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pdJNB0UcMf5y5yUHFOP8sIzA8YCs2FlgYi7OBrnF-H8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1pdJNB0UcMf5y5yUHFOP8sIzA8YCs2FlgYi7OBrnF-H8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Video": "={{ $('Get Video').item.json.output[0] }}",
+            "Audio": "={{ $json.webViewLink }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Video",
+              "displayName": "Video",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Audio",
+              "displayName": "Audio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        432,
+        480
+      ],
+      "id": "2c714933-fc32-40e8-bc97-cde20ae87dd8",
+      "name": "Get Content"
+    },
+    {
+      "parameters": {
+        "name": "={{ $json.id }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1aWSFRTx6fFbrAOwISOdgiTH_B93lMXKE",
+          "mode": "list",
+          "cachedResultName": "Upload Sound Runway",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1aWSFRTx6fFbrAOwISOdgiTH_B93lMXKE"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        80,
+        480
+      ],
+      "id": "30b5fd54-d24e-4232-9a0d-5aac62287ad1",
+      "name": "Google Drive"
+    },
+    {
+      "parameters": {
+        "content": "## Generate Prompt",
+        "height": 320,
+        "width": 580
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1392,
+        384
+      ],
+      "id": "fb2c2c8c-28dc-4ec1-9e72-0b8495a079f0",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "amount": 90
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -432,
+        480
+      ],
+      "id": "14ddc7fd-1af2-4ae3-a19e-63723f1c396f",
+      "name": "Wait 90 Seconds",
+      "webhookId": "a6f2f5af-8528-43f2-965d-a22e373e9c14"
+    },
+    {
+      "parameters": {
+        "content": "### Generate Image with GPT-4O Image Generation API",
+        "height": 320,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -784,
+        384
+      ],
+      "id": "065a3877-be34-4981-852b-401afc030f7f",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Image-to-Video with Runway",
+        "height": 700,
+        "width": 300,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -528,
+        176
+      ],
+      "id": "8ee6b3d3-525e-4739-b084-d4697b6ef08c",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Create & Get Audio",
+        "height": 320,
+        "width": 460,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -208,
+        384
+      ],
+      "id": "526cc85d-1978-43bc-b40c-d3595d637813",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Save Content",
+        "height": 320,
+        "width": 460,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        272,
+        384
+      ],
+      "id": "f6fed32d-aea9-48b7-8f87-b9089f2e0a09",
+      "name": "Sticky Note4"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Generate Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image": {
+      "main": [
+        [
+          {
+            "node": "Generate Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Prompt": {
+      "main": [
+        [
+          {
+            "node": "Generate Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Video": {
+      "main": [
+        [
+          {
+            "node": "Wait 90 Seconds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Video": {
+      "main": [
+        [
+          {
+            "node": "Generate Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Audio": {
+      "main": [
+        [
+          {
+            "node": "Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive": {
+      "main": [
+        [
+          {
+            "node": "Get Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 90 Seconds": {
+      "main": [
+        [
+          {
+            "node": "Get Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7fcc8591-e3e4-49db-81a1-b17bf7bef7e0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "601f331f096ddbc72cb0830bfe9f77783a14c4627e32a5903c7072f1e52c17d5"
+  },
+  "id": "bBAHirGAvyF5yKe9",
+  "tags": []
+}

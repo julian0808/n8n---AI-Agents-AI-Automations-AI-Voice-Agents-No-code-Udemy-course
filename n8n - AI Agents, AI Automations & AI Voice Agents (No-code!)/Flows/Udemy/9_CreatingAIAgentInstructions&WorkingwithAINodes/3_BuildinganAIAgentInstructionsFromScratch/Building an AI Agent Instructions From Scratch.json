@@ -1,0 +1,342 @@
+{
+  "name": "Building an AI Agent Instructions From Scratch",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -416,
+        32
+      ],
+      "id": "0e23d24d-bcd0-42e7-8063-839e9a5c0534",
+      "name": "When chat message received",
+      "webhookId": "bbc84a0f-3f48-4567-8302-9b9cd287e724"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "=** Purpose **\n\nYour are a professional executive assistant. Your job to complete the tasks you are requested to do from the user.\n\n** Capabilities **\n\n- always when it's required to perform some task that requires dates to use, you can use this time as the reference, what time it is: {{ $now }}\n- always use/tools to perfrom a task, if it's needed  \n\n** Tools **\n\n- Send a Message in Gmail - Use this tool to send emails\n- Create an event via Google Calendar - use this tool to schedule the meetings that user requests.\n- Get Many Messages in Gmail - use this tool to get previous messages/messages from our gmail account. Make sure to record all the labels names properly so later you can use it for other steps\n- Get Labels from Gmail - get all labels from my gmail account \n- Add label to message in Gmail - use this tool to add label a message to a proper message in gmail. Make sure you are using a proper label name. Every time use the id of the label to match it, instead of the label name. \n- Get row(s) in sheet in Google Sheets - use it to save email information to google sheets. whenever you use this tool firstly, get emails and then use this tool to save information. Only save information such as email title and email message \n\n\n** Interation Syle ** \n\n- when you send me emails, keep professional and funny tone, in the responses \n\n** Notes **\n\n- every time make sure you used the tool to complete the task\n- make sure to use the proper label id\n- make sure you get the exact maount of emails as the user requests, not more, not less\n\n\n\n\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        -208,
+        32
+      ],
+      "id": "60625796-d193-45c5-883e-59786db07fc8",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -352,
+        240
+      ],
+      "id": "4610ade3-1326-4ccc-9f3c-da8b8e919f71",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "NxbbD8nxnw2aUIVM",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        240
+      ],
+      "id": "7cad36e4-4094-408c-9223-70f65bbe91e7",
+      "name": "Send a message in Gmail",
+      "webhookId": "2f1aca2f-11a8-4489-b900-c3d50493684b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9Opor4mwv7LYPkKg",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "julianm08@gmail.com",
+          "mode": "list",
+          "cachedResultName": "julianm08@gmail.com"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        -176,
+        240
+      ],
+      "id": "5a3f1b97-123e-482c-99d8-33e705624690",
+      "name": "Create an event in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "4Yif0a0OcJdtQUOW",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "label"
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        464,
+        240
+      ],
+      "id": "de369cbc-a51a-4b01-acec-0a0702953305",
+      "name": "Get many labels in Gmail",
+      "webhookId": "29260083-453e-416c-8898-22ff98e10028",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9Opor4mwv7LYPkKg",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        304,
+        240
+      ],
+      "id": "592dd9fd-afae-4ad6-8fc5-a06ad711377b",
+      "name": "Get many messages in Gmail",
+      "webhookId": "5acdd161-59cc-4fc6-bfbc-98434e945174",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9Opor4mwv7LYPkKg",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}",
+        "labelIds": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Label_Names_or_IDs', ``, 'string') }}"
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        144,
+        240
+      ],
+      "id": "7209e5f1-598a-4be2-a44c-1042e1124402",
+      "name": "Add label to message in Gmail",
+      "webhookId": "fa3851b9-c429-4f4f-ba93-41890df50311",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9Opor4mwv7LYPkKg",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1xet2wBi8PUliv_nwTO-dxCCqqhUta-dY2TpmVgBoi9E",
+          "mode": "list",
+          "cachedResultName": "EmailInformation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xet2wBi8PUliv_nwTO-dxCCqqhUta-dY2TpmVgBoi9E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xet2wBi8PUliv_nwTO-dxCCqqhUta-dY2TpmVgBoi9E/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email Title": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email_Title', ``, 'string') }}",
+            "Email Message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email_Message', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Email Title",
+              "displayName": "Email Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email Message",
+              "displayName": "Email Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -16,
+        240
+      ],
+      "id": "de88358e-2ffa-4f78-836b-e84002326132",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "omoFqHTEhk4i71bI",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many labels in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many messages in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add label to message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "eb92a975-a725-40eb-957c-de6e8dae3f4d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "601f331f096ddbc72cb0830bfe9f77783a14c4627e32a5903c7072f1e52c17d5"
+  },
+  "id": "hnBgcFSIhHuqmMJY",
+  "tags": []
+}

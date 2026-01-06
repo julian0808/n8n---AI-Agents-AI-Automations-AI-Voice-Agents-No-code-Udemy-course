@@ -1,0 +1,216 @@
+{
+  "name": "3_Exercise_Build_an_AI-Powered_Audio_Transcriber",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1ElE2Bp_KGBWJIPeMj9N5tiSmYIh4x7Qp",
+          "mode": "list",
+          "cachedResultName": "RecordingsJMR",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1ElE2Bp_KGBWJIPeMj9N5tiSmYIh4x7Qp"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7fe99d31-6583-4f84-b2e2-5555e37a6acd",
+      "name": "Google Drive Trigger",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "lu0HD1iLmICbRmP2",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d60323e9-8444-40e1-9d3a-b658dae737d5",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "lu0HD1iLmICbRmP2",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "8fcfdaea-47a2-46aa-849d-23039c4b985d",
+      "name": "Transcribe a recording",
+      "credentials": {
+        "openAiApi": {
+          "id": "NxbbD8nxnw2aUIVM",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "chatgpt-4o-latest",
+          "mode": "list",
+          "cachedResultName": "CHATGPT-4O-LATEST"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Transscript:  {{ $json.text }}"
+            },
+            {
+              "content": "Instruction:\n\nSummarize the audio content into plain text, following the structure below.\nRules:\n\nThe entire summary must not exceed 1500 characters.\n\nInclude and label all the following sections: title, summary, main_points, action_ite\n\nKeep the style clear, concise, and organized.\nUse short, natural-sounding bullet points for lists.\nExample formatting:\ndiff\nCopy\nEdit\ntitle: Notion Buttons\nsummary: A collection of buttons for Notion that streamline workflow and save tim\nmain_points:\n- Overview of Notion buttons\n- Examples of button use cases\n- Best practices for setup\naction_items:\n- Test different button templates\n- Implement buttons in daily workflows\n- Share templates with team\nfollow_up:\n- Explore advanced button integrations\nAi Audio Transcriber 1\n- Gather team feedback on usage\nstories:\n- A team improved productivity by 30% using custom buttons\nreferences:\n- Official Notion documentation\n- Community tutorials on Notion workflows\narguments:\n- Buttons reduce repetitive tasks\n- Custom buttons enhance flexibility\nrelated_topics:\n- Notion automations\n- Workflow optimization\n- Team collaboration tools\nAi Audio Transcriber"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        0
+      ],
+      "id": "5d0799dd-51f8-4079-8742-bd59acb26321",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "NxbbD8nxnw2aUIVM",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pageId": {
+          "__rl": true,
+          "value": "https://www.notion.so/n8n-Trasncript-2c3ffa42867480e3b960c2d569077b36",
+          "mode": "url"
+        },
+        "title": "={{ $('Download file').item.json.originalFilename }}",
+        "blockUi": {
+          "blockValues": [
+            {
+              "type": "heading_1",
+              "textContent": "Instruction: Summarize the audio content into plain text, following the structure below. Rules: The entire summary must not exceed 1500 characters. Include and label all the following sections: title, summary, main_points, action_ite Keep the style clear, concise, and organized. Use short, natural-sounding bullet points for lists. Example formatting: diff Copy Edit title: Notion Buttons summary: A collection of buttons for Notion that streamline workflow and save tim main_points: - Overview of Notion buttons - Examples of button use cases - Best practices for setup action_items: - Test different button templates - Implement buttons in daily workflows - Share templates with team follow_up: - Explore advanced button integrations Ai Audio Transcriber 1 - Gather team feedback on usage stories: - A team improved productivity by 30% using custom buttons references: - Official Notion documentation - Community tutorials on Notion workflows arguments: - Buttons reduce repetitive tasks - Custom buttons enhance flexibility related_topics: - Notion automations - Workflow optimization - Team collaboration tools Ai Audio Transcriber"
+            },
+            {
+              "textContent": "={{ $json.output[0].type }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        976,
+        0
+      ],
+      "id": "9755cc2d-c433-4138-a5f0-9531743b97d8",
+      "name": "Create a page",
+      "credentials": {
+        "notionApi": {
+          "id": "FHvXtjLQuc4tQTkc",
+          "name": "Notion account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Drive Trigger": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Transcribe a recording",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe a recording": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Create a page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "cb539bda-6787-4aee-a96a-288eab32a3c2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "601f331f096ddbc72cb0830bfe9f77783a14c4627e32a5903c7072f1e52c17d5"
+  },
+  "id": "QDUwDmJl8nEzmKk8",
+  "tags": []
+}
